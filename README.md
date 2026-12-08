@@ -80,6 +80,21 @@ Run:
 git clone https://github.com/fadli0029/mac-setup.git ~/mac-setup
 ```
 
+HTTPS needs nothing set up. An SSH URL (`git@github.com:...`) needs an SSH key added to a GitHub account, even for a public repo ([GitHub docs](https://docs.github.com/en/get-started/git-basics/about-remote-repositories)). Once your work GitHub SSH key is set up on the Mac, you can switch this repo to SSH:
+
+1. Check that the key works. It prints `Hi <your work GitHub username>! You've successfully authenticated`:
+   ```
+   ssh -T git@github.com
+   ```
+2. Switch the repo's URL (prints nothing):
+   ```
+   git -C ~/mac-setup remote set-url origin git@github.com:fadli0029/mac-setup.git
+   ```
+3. Check. Both lines show the `git@github.com:` URL:
+   ```
+   git -C ~/mac-setup remote -v
+   ```
+
 ### 3. Install the tools
 
 1. Run:
