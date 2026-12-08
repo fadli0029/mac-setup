@@ -82,7 +82,7 @@ git clone https://github.com/fadli0029/mac-setup.git ~/mac-setup
 
 HTTPS needs nothing set up. An SSH URL (`git@github.com:...`) needs an SSH key added to a GitHub account, even for a public repo ([GitHub docs](https://docs.github.com/en/get-started/git-basics/about-remote-repositories)). Once your work GitHub SSH key is set up on the Mac, you can switch this repo to SSH:
 
-1. Check that the key works. It prints `Hi <your work GitHub username>! You've successfully authenticated`:
+1. Check that the key works. The first time, it asks `Are you sure you want to continue connecting`; check that the fingerprint it shows is on [GitHub's list](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints), then type `yes` and press Enter. It prints `Hi <your work GitHub username>! You've successfully authenticated`:
    ```
    ssh -T git@github.com
    ```
