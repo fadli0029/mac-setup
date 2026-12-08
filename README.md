@@ -195,7 +195,8 @@ nvim uses vim-language-server for Vim script. Claude Code's pyright-lsp plugin (
 
 nvim's Python provider is pinned to `/usr/bin/python3` (`config/nvim/lua/globals.lua`), and wilder.nvim's `:` command-line completion needs pynvim there. Do this before step 9, because wilder registers its Python functions when it is installed.
 
-1. ```
+1. Warnings that a folder is not on PATH, or that a newer pip exists, are fine:
+   ```
    /usr/bin/python3 -m pip install --user pynvim
    ```
 2. Run. It prints `ok`:
@@ -210,6 +211,8 @@ nvim's Python provider is pinned to `/usr/bin/python3` (`config/nvim/lua/globals
 3. Optional: run `:checkhealth` inside nvim to list anything missing.
 
 If the `:` completion popup is missing or nvim says `Wilder.nvim missing`, run `:UpdateRemotePlugins`, then quit and open nvim again.
+
+If the Lazy window reports a failed build for LeaderF, LeaderF still works. The build only adds an optional C extension that makes it faster.
 
 ### 10. Set your work git name and email
 
@@ -234,8 +237,12 @@ git config --global user.email "you@yourcompany.com"
    ```
    cp -n ~/mac-setup/claude/settings.json ~/mac-setup/claude/statusline.sh ~/.claude/
    ```
-4. Run `claude` and log in with your company account.
-5. In Claude Code, run these two commands:
+4. Run. It prints `copied`. If it prints nothing, an older `settings.json` was kept and needs merging:
+   ```
+   cmp -s ~/mac-setup/claude/settings.json ~/.claude/settings.json && echo copied
+   ```
+5. Run `claude` and log in with your company account.
+6. In Claude Code, run these two commands:
    ```
    /plugin install clangd-lsp@claude-plugins-official
    ```
@@ -295,11 +302,12 @@ These could not be tested from the Linux PC.
 
 ## Updating
 
-1. ```
-   cd ~/mac-setup && git pull
+1. Note the current version, then pull:
    ```
-2. List the files that changed:
+   cd ~/mac-setup && old=$(git rev-parse HEAD) && git pull
    ```
-   git diff --stat ORIG_HEAD HEAD
+2. List the files that changed. It prints nothing if there were no changes:
+   ```
+   git diff --stat $old HEAD
    ```
 3. Copy only those files to their place on the Mac (see Files). Your Mac-only edits live in the copies, so check each one with `diff` before you overwrite it.
