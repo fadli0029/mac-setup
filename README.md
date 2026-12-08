@@ -23,7 +23,7 @@ The configs were written for and used on this machine. Versions are from the day
 
 ## Target machine
 
-1. MacBook Air with Apple Silicon (arm64). The macOS version was not recorded here; run `sw_vers` to see it.
+1. MacBook Air with Apple Silicon (arm64), on macOS 26 Tahoe (Homebrew installed its `arm64_tahoe` packages). Run `sw_vers` for the exact version.
 2. zsh, the macOS default shell.
 3. Homebrew in `/opt/homebrew`, and Apple's Command Line Tools (installed by the Homebrew installer).
 4. Homebrew versions at the time of writing: kitty 0.51.1, neovim 0.12.7, yazi 26.9.1, llvm 23.1.7, tree-sitter-cli 0.27.2, fzf 0.75.0, starship 1.28.0.
