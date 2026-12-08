@@ -248,16 +248,24 @@ git config --global user.email "you@yourcompany.com"
 2. ```
    mkdir -p ~/.claude
    ```
-3. Copy the settings and status line. `-n` keeps any file that already exists; if `~/.claude/settings.json` already existed, merge the two by hand:
+3. Copy the status line script (prints nothing):
    ```
-   cp -n ~/mac-setup/claude/settings.json ~/mac-setup/claude/statusline.sh ~/.claude/
+   cp ~/mac-setup/claude/statusline.sh ~/.claude/
    ```
-4. Run. It prints `copied`. If it prints nothing, an older `settings.json` was kept and needs merging:
+4. Claude Code may already have created `~/.claude/settings.json` (for example with `theme` and `modelSettings`). Create an empty one only if it does not exist (prints nothing):
    ```
-   cmp -s ~/mac-setup/claude/settings.json ~/.claude/settings.json && echo copied
+   [ -e ~/.claude/settings.json ] || echo '{}' > ~/.claude/settings.json
    ```
-5. Run `claude` and log in with your company account.
-6. In Claude Code, run these two commands:
+5. Merge this repo's settings into it (prints nothing). Settings already in the file stay. If both set the same key, the value from this repo wins:
+   ```
+   jq -s '.[0] * .[1]' ~/.claude/settings.json ~/mac-setup/claude/settings.json > ~/.claude/settings.json.new && mv ~/.claude/settings.json.new ~/.claude/settings.json
+   ```
+6. Run. It prints `merged`:
+   ```
+   jq -e '.statusLine and .enabledPlugins' ~/.claude/settings.json >/dev/null && echo merged
+   ```
+7. Run `claude` and log in with your company account, if you have not already.
+8. In Claude Code, run these two commands:
    ```
    /plugin install clangd-lsp@claude-plugins-official
    ```
