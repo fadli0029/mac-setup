@@ -1,0 +1,21 @@
+{
+  "model": "opus[1m]",
+  "effortLevel": "medium",
+  "alwaysThinkingEnabled": true,
+  "statusLine": {
+    "type": "command",
+    "command": "~/.claude/statusline.sh"
+  },
+  "enabledPlugins": {
+    "clangd-lsp@claude-plugins-official": true,
+    "pyright-lsp@claude-plugins-official": true
+  },
+  "editorMode": "vim",
+  "autoCompactWindow": 1000000,
+  "idleCompaction": false,
+  "awaySummaryEnabled": false,
+  "agentPushNotifEnabled": true,
+  "skipAutoPermissionPrompt": true,
+  "skipWorkflowUsageWarning": true,
+  "cleanupPeriodDays": 100000
+}

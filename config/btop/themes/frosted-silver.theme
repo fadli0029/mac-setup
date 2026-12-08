@@ -1,0 +1,94 @@
+# Frosted Silver theme for btop
+
+# Main background, empty for terminal default (transparency)
+theme[main_bg]=""
+
+# Main text color
+theme[main_fg]="#D0D0D0"
+
+# Title color for boxes
+theme[title]="#FFFFFF"
+
+# Highlight color for keyboard shortcuts
+theme[hi_fg]="#7AA2F7"
+
+# Background color of selected item in processes box
+theme[selected_bg]="#2A2A3A"
+
+# Foreground color of selected item in processes box
+theme[selected_fg]="#FFFFFF"
+
+# Color of inactive/disabled text
+theme[inactive_fg]="#505050"
+
+# Color of text appearing on top of graphs
+theme[graph_text]="#A0A0A0"
+
+# Background color of the percentage meters
+theme[meter_bg]="#1A1A1A"
+
+# Misc colors for processes box including mini cpu graphs
+theme[proc_misc]="#7AA2F7"
+
+# Cpu box outline color
+theme[cpu_box]="#7AA2F7"
+
+# Memory/disks box outline color
+theme[mem_box]="#9A7AA2"
+
+# Net up/down box outline color
+theme[net_box]="#7AA28A"
+
+# Processes box outline color
+theme[proc_box]="#606060"
+
+# GPU box outline color
+theme[gpu_box]="#76B900"
+
+# Box divider line and small boxes line color
+theme[div_line]="#303030"
+
+# Temperature graph colors (cool blue to hot white)
+theme[temp_start]="#7AA2F7"
+theme[temp_mid]="#B0A0C0"
+theme[temp_end]="#FFFFFF"
+
+# CPU graph colors (blue gradient)
+theme[cpu_start]="#3A4A6A"
+theme[cpu_mid]="#5A7AAA"
+theme[cpu_end]="#7AA2F7"
+
+# Mem/Disk free meter (dim)
+theme[free_start]="#252530"
+theme[free_mid]="#353545"
+theme[free_end]="#454560"
+
+# Mem/Disk cached meter (purple tint)
+theme[cached_start]="#3A3050"
+theme[cached_mid]="#5A4A70"
+theme[cached_end]="#7A6A90"
+
+# Mem/Disk available meter (green tint)
+theme[available_start]="#304038"
+theme[available_mid]="#506858"
+theme[available_end]="#709078"
+
+# Mem/Disk used meter (bright)
+theme[used_start]="#505070"
+theme[used_mid]="#8080A0"
+theme[used_end]="#B0B0D0"
+
+# Download graph colors (cyan tint)
+theme[download_start]="#304050"
+theme[download_mid]="#5080A0"
+theme[download_end]="#80C0E0"
+
+# Upload graph colors (magenta tint)
+theme[upload_start]="#503040"
+theme[upload_mid]="#905080"
+theme[upload_end]="#D080C0"
+
+# Process box color gradient for threads, mem and cpu usage
+theme[process_start]="#404060"
+theme[process_mid]="#7070A0"
+theme[process_end]="#A0A0E0"

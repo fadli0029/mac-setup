@@ -1,0 +1,13 @@
+# ------------------------------------------------------------------------------
+# Yazi Keymap
+# ------------------------------------------------------------------------------
+
+[[mgr.prepend_keymap]]
+on = "y"
+run = ["yank", "copy path"]
+desc = "Yank and copy path to clipboard"
+
+[[mgr.prepend_keymap]]
+on = "Y"
+run = ["yank --cut", "copy path"]
+desc = "Cut and copy path to clipboard"

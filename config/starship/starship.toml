@@ -1,0 +1,93 @@
+# Minimal prompt - OLED optimized, no emoji
+add_newline = false
+
+format = """
+$username\
+$hostname\
+$directory\
+$git_branch\
+$git_status\
+$python\
+$conda\
+$rust\
+$cmd_duration\
+$line_break\
+$character"""
+
+[character]
+success_symbol = "[❯](white)"
+error_symbol = "[❯](red)"
+
+[directory]
+truncation_length = 3
+format = "[$path]($style) "
+style = "white"
+
+[git_branch]
+format = "\\[[$branch]($style)\\]"
+style = "bold cyan"
+
+[git_commit]
+commit_hash_length = 7
+style = "dim white"
+
+[git_state]
+format = ' [$state( $progress_current/$progress_total)]($style)'
+style = "dim white"
+
+[git_status]
+format = '(\[[$all_status$ahead_behind]($style)\]) '
+style = "yellow"
+conflicted = "!"
+ahead = "↑${count}"
+behind = "↓${count}"
+diverged = "↑${ahead_count}↓${behind_count}"
+untracked = "?"
+stashed = "*"
+modified = "~"
+staged = "+"
+renamed = "»"
+deleted = "-"
+
+[cmd_duration]
+min_time = 5_000
+format = "[$duration]($style) "
+style = "dim white"
+
+[python]
+format = '[py $version]($style) '
+style = "dim yellow"
+
+[conda]
+format = '[$environment]($style) '
+style = "dim green"
+
+[rust]
+format = '[rs $version]($style) '
+style = "dim white"
+
+[username]
+format = "[@$user]($style) "
+style_user = "dim white"
+show_always = true
+
+[hostname]
+disabled = false
+ssh_only = true
+format = "[ ssh:$hostname ]($style) "
+style = "bold fg:white bg:red"
+
+[package]
+disabled = true
+
+[battery]
+disabled = true
+
+[time]
+disabled = true
+
+[julia]
+disabled = true
+
+[memory_usage]
+disabled = true

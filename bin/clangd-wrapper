@@ -1,0 +1,15 @@
+#!/bin/bash
+
+# Find project root and check for .clangd-modules marker
+dir="$PWD"
+while [[ "$dir" != "/" ]]; do
+  if [[ -f "$dir/.clangd-modules" ]]; then
+    exec clangd --experimental-modules-support "$@"
+  fi
+  if [[ -f "$dir/.clangd" ]] || [[ -f "$dir/compile_commands.json" ]] || [[ -d "$dir/.git" ]]; then
+    break
+  fi
+  dir="$(dirname "$dir")"
+done
+
+exec clangd "$@"

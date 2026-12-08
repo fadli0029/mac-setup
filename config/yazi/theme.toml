@@ -1,0 +1,202 @@
+# ------------------------------------------------------------------------------
+# Frosted Silver Theme
+# ------------------------------------------------------------------------------
+
+
+# ------------------------------------------------------------------------------
+# Manager (File Browser)
+# ------------------------------------------------------------------------------
+
+[mgr]
+cwd = { fg = "#FFFFFF" }
+
+hovered         = { reversed = true }
+preview_hovered = { underline = true }
+
+find_keyword  = { fg = "#FFFFFF", bold = true, italic = true, underline = true }
+find_position = { fg = "#D0D0D0", bg = "#303030", bold = true, italic = true }
+
+marker_copied   = { fg = "#80B080", bg = "#80B080" }
+marker_cut      = { fg = "#B08080", bg = "#B08080" }
+marker_marked   = { fg = "#FFFFFF", bg = "#FFFFFF" }
+marker_selected = { fg = "#D0D0D0", bg = "#D0D0D0" }
+
+tab_active   = { fg = "#000000", bg = "#FFFFFF", bold = true }
+tab_inactive = { fg = "#A0A0A0", bg = "#1A1A1A" }
+
+count_copied   = { fg = "#000000", bg = "#80B080" }
+count_cut      = { fg = "#000000", bg = "#B08080" }
+count_selected = { fg = "#000000", bg = "#D0D0D0" }
+
+border_symbol = "│"
+border_style  = { fg = "#404040" }
+
+
+# ------------------------------------------------------------------------------
+# Mode Indicator
+# ------------------------------------------------------------------------------
+
+[mode]
+normal_main = { fg = "#000000", bg = "#FFFFFF", bold = true }
+normal_alt  = { fg = "#FFFFFF", bg = "#1A1A1A" }
+
+select_main = { fg = "#000000", bg = "#80B080", bold = true }
+select_alt  = { fg = "#80B080", bg = "#1A1A1A" }
+
+unset_main  = { fg = "#000000", bg = "#B080B0", bold = true }
+unset_alt   = { fg = "#B080B0", bg = "#1A1A1A" }
+
+
+# ------------------------------------------------------------------------------
+# Status Bar
+# ------------------------------------------------------------------------------
+
+[status]
+overall = { fg = "#D0D0D0", bg = "#000000" }
+
+sep_left  = { open = "", close = "" }
+sep_right = { open = "", close = "" }
+
+perm_type  = { fg = "#A0A0A0" }
+perm_read  = { fg = "#80B080" }
+perm_write = { fg = "#B08080" }
+perm_exec  = { fg = "#80B0B0" }
+perm_sep   = { fg = "#404040" }
+
+progress_label  = { bold = true }
+progress_normal = { fg = "#404040", bg = "#000000" }
+progress_error  = { fg = "#B08080", bg = "#000000" }
+
+
+# ------------------------------------------------------------------------------
+# Input Dialog
+# ------------------------------------------------------------------------------
+
+[input]
+border   = { fg = "#808080" }
+title    = { fg = "#FFFFFF" }
+value    = {}
+selected = { reversed = true }
+
+
+# ------------------------------------------------------------------------------
+# Completion Menu
+# ------------------------------------------------------------------------------
+
+[cmp]
+border   = { fg = "#404040" }
+active   = { fg = "#000000", bg = "#FFFFFF" }
+inactive = {}
+
+
+# ------------------------------------------------------------------------------
+# Confirmation Dialog
+# ------------------------------------------------------------------------------
+
+[confirm]
+border  = { fg = "#808080" }
+title   = { fg = "#FFFFFF" }
+content = {}
+list    = {}
+
+btn_yes = { fg = "#000000", bg = "#80B080", bold = true }
+btn_no  = { fg = "#000000", bg = "#B08080", bold = true }
+
+
+# ------------------------------------------------------------------------------
+# Pick Dialog
+# ------------------------------------------------------------------------------
+
+[pick]
+border = { fg = "#808080" }
+active = { fg = "#000000", bg = "#FFFFFF", bold = true }
+
+
+# ------------------------------------------------------------------------------
+# Tasks Panel
+# ------------------------------------------------------------------------------
+
+[tasks]
+border  = { fg = "#808080" }
+title   = { fg = "#FFFFFF" }
+hovered = { fg = "#000000", bg = "#FFFFFF" }
+
+
+# ------------------------------------------------------------------------------
+# Which Key Panel
+# ------------------------------------------------------------------------------
+
+[which]
+mask            = { bg = "#1A1A1A" }
+cand            = { fg = "#80B0B0" }
+rest            = { fg = "#404040" }
+desc            = { fg = "#D0D0D0" }
+separator       = "  "
+separator_style = { fg = "#404040" }
+
+
+# ------------------------------------------------------------------------------
+# Help Panel
+# ------------------------------------------------------------------------------
+
+[help]
+on      = { fg = "#FFFFFF" }
+run     = { fg = "#D0D0D0" }
+hovered = { reversed = true }
+footer  = { fg = "#404040" }
+
+
+# ------------------------------------------------------------------------------
+# File Types
+# ------------------------------------------------------------------------------
+
+[filetype]
+
+rules = [
+    # Directories
+    { url = "*/", fg = "#FFFFFF", bold = true },
+
+    # Executables (by permission bit, so macOS Mach-O files match too)
+    { url = "*", is = "exec", fg = "#80B080" },
+
+    # Archives
+    { mime = "application/zip",             fg = "#B08080" },
+    { mime = "application/gzip",            fg = "#B08080" },
+    { mime = "application/x-tar",           fg = "#B08080" },
+    { mime = "application/x-bzip*",         fg = "#B08080" },
+    { mime = "application/x-xz",            fg = "#B08080" },
+    { mime = "application/x-7z-compressed", fg = "#B08080" },
+    { mime = "application/x-rar",           fg = "#B08080" },
+
+    # Images
+    { mime = "image/*", fg = "#B080B0" },
+
+    # Videos
+    { mime = "video/*", fg = "#B080B0" },
+
+    # Audio
+    { mime = "audio/*", fg = "#80B0B0" },
+
+    # Documents
+    { mime = "application/pdf",      fg = "#8080B0" },
+    { mime = "application/msword",   fg = "#8080B0" },
+    { mime = "application/vnd.ms-*", fg = "#8080B0" },
+    { mime = "application/vnd.openxmlformats-*", fg = "#8080B0" },
+
+    # Code/Text
+    { mime = "text/*",               fg = "#D0D0D0" },
+    { mime = "application/json",     fg = "#A0A0A0" },
+    { mime = "application/xml",      fg = "#A0A0A0" },
+    { mime = "application/x-yaml",   fg = "#A0A0A0" },
+    { mime = "application/toml",     fg = "#A0A0A0" },
+    { mime = "application/javascript", fg = "#FFFFFF" },
+
+    # Symlinks
+    { url = "*", is = "link", fg = "#80B0B0", italic = true },
+
+    # Orphan symlinks
+    { url = "*", is = "orphan", fg = "#B08080", italic = true },
+
+    # Fallback
+    { url = "*", fg = "#D0D0D0" },
+]

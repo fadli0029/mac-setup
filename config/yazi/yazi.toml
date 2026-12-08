@@ -1,0 +1,82 @@
+# ------------------------------------------------------------------------------
+# Manager
+# ------------------------------------------------------------------------------
+
+[mgr]
+ratio          = [1, 3, 4]
+sort_by        = "natural"
+sort_sensitive = false
+sort_reverse   = false
+sort_dir_first = true
+linemode       = "size"
+show_hidden    = true
+show_symlink   = true
+scrolloff      = 5
+
+
+# ------------------------------------------------------------------------------
+# Preview
+# ------------------------------------------------------------------------------
+
+[preview]
+wrap            = "no"
+tab_size        = 4
+max_width       = 1000
+max_height      = 1000
+image_delay     = 30
+image_filter    = "lanczos3"
+image_quality   = 80
+
+
+# ------------------------------------------------------------------------------
+# Tasks
+# ------------------------------------------------------------------------------
+
+[tasks]
+bizarre_retry = 5
+
+
+# ------------------------------------------------------------------------------
+# Which Key
+# ------------------------------------------------------------------------------
+
+[which]
+sort_by     = "none"
+sort_sensitive = false
+
+
+# ------------------------------------------------------------------------------
+# Opener
+# ------------------------------------------------------------------------------
+
+[opener]
+edit = [
+    { run = '${EDITOR:-nvim} %s', block = true },
+]
+open = [
+    { run = 'open %s', orphan = true, desc = "Open" },
+]
+
+
+# ------------------------------------------------------------------------------
+# Open
+# ------------------------------------------------------------------------------
+
+[open]
+rules = [
+    { url = "*/", use = ["edit", "open"] },
+
+    { mime = "text/*", use = ["edit", "open"] },
+    { mime = "application/json", use = ["edit", "open"] },
+    { mime = "application/javascript", use = ["edit", "open"] },
+    { mime = "application/x-shellscript", use = ["edit", "open"] },
+    { mime = "application/toml", use = ["edit", "open"] },
+    { mime = "application/yaml", use = ["edit", "open"] },
+    { mime = "application/xml", use = ["edit", "open"] },
+
+    { mime = "image/*", use = ["open"] },
+    { mime = "video/*", use = ["open"] },
+    { mime = "audio/*", use = ["open"] },
+
+    { mime = "*", use = ["open"] },
+]
