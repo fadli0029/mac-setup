@@ -265,7 +265,7 @@ git config --global user.email "you@yourcompany.com"
    jq -e '.statusLine and .enabledPlugins' ~/.claude/settings.json >/dev/null && echo merged
    ```
 7. Run `claude` and log in with your company account, if you have not already.
-8. In Claude Code, run these two commands:
+8. In Claude Code, run these two commands. If one says the plugin is already installed, the merged `enabledPlugins` setting installed it; nothing more to do:
    ```
    /plugin install clangd-lsp@claude-plugins-official
    ```
