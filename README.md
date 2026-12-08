@@ -231,7 +231,7 @@ If the Lazy window reports a failed build for LeaderF, LeaderF still works. The 
 
 ### 10. Set your work git name and email
 
-Use your work name and email:
+`user.name` is your real full name as it should appear on commits, not a GitHub username. `user.email` is your work email; GitHub links commits to your work account through it.
 ```
 git config --global user.name "Your Name"
 ```
